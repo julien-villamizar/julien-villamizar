@@ -527,6 +527,12 @@
         }
         .obra-info strong { font-weight: 700; color: var(--text); }
         .obra-info .nota { font-style: italic; color: var(--text-dim); }
+        .obra-dedicatoria:empty { display: none; }
+        .obra-info > .pdf-lang-warning:only-child {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: 0;
+        }
 
         .pdf-lang-warning {
             display: block;
@@ -836,7 +842,7 @@
                         aria-expanded="false" aria-controls="obra-cronicas">
                     <span class="obra-toggle-icon" aria-hidden="true">✧</span>
                     <span class="obra-toggle-content">
-                        <span class="obra-toggle-title" data-i18n="cronicas_label">Cuento</span>
+                        <span class="obra-toggle-title" data-i18n="cronicas_label">Cuento I</span>
                     </span>
                     <span class="obra-toggle-arrow" aria-hidden="true">▼</span>
                 </button>
@@ -854,6 +860,38 @@
                                 data-i18n="btn_read">Leer la historia</button>
 
                         <div class="pdf-viewer-container" id="pdf-viewer-cronicas">
+                            <div class="pdf-scroll-area">
+                                <div class="pdf-status" data-i18n="pdf_loading">Cargando…</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== OBRA 3: CUENTO II ===== -->
+            <div class="obra-item" id="obra-item-esposa">
+                <button class="obra-toggle" id="book-toggle-esposa" onclick="toggleObra(this)"
+                        aria-expanded="false" aria-controls="obra-esposa">
+                    <span class="obra-toggle-icon" aria-hidden="true">❖</span>
+                    <span class="obra-toggle-content">
+                        <span class="obra-toggle-title" data-i18n="esposa_label">Cuento II</span>
+                    </span>
+                    <span class="obra-toggle-arrow" aria-hidden="true">▼</span>
+                </button>
+
+                <div class="marco-contenedor" id="obra-esposa">
+                    <div class="marco-antiguo">
+                        <div class="obra-titulo" data-i18n="esposa_title">LA ESPOSA Y LAS CICATRICES</div>
+                        <div class="obra-autor">Julien Villamizar Arriaga</div>
+
+                        <div class="obra-dedicatoria" data-i18n="esposa_dedication"></div>
+                        <div class="obra-info" data-i18n="esposa_info"></div>
+
+                        <button class="btn-pdf" type="button"
+                                onclick="mostrarPDF('pdf-viewer-esposa', ['pdf/La esposa y las cicatrices.pdf', 'pdf/La esposa y las cicatrices'])"
+                                data-i18n="btn_read">Leer la historia</button>
+
+                        <div class="pdf-viewer-container" id="pdf-viewer-esposa">
                             <div class="pdf-scroll-area">
                                 <div class="pdf-status" data-i18n="pdf_loading">Cargando…</div>
                             </div>
@@ -890,12 +928,16 @@ Hoy mi nombre comparte portada, lomo e ISBN con voces que también decidieron es
             link_herencias: 'Ver en Ita Editorial',
             link_cuando_nadie: 'Ver en Ita Editorial',
 
-            cronicas_label: 'Cuento',
+            cronicas_label: 'Cuento I',
             cronicas_title: 'CRÓNICAS DE NOSOTRAS',
             cronicas_dedication: `"A todas las que sufrieron en el mundo,
 a esas guerreras con ojos de poeta."`,
-            cronicas_info: `<strong>Crónicas de nosotras</strong> es un relato que rescata las voces que la historia oficial ha querido silenciar. Un tejido de memoria, cuerpo y resistencia donde lo íntimo se vuelve colectivo, y donde cada palabra es una forma de permanecer.
-<span class="pdf-lang-warning">El texto solo está disponible en español.</span>`,
+            cronicas_info: `<span class="pdf-lang-warning">El texto solo está disponible en español.</span>`,
+
+            esposa_label: 'Cuento II',
+            esposa_title: 'LA ESPOSA Y LAS CICATRICES',
+            esposa_dedication: ``,
+            esposa_info: `<span class="pdf-lang-warning">El texto solo está disponible en español.</span>`,
 
             btn_read: 'Leer la historia',
             footer: '© 2026 Julien Villamizar Arriaga. Todos los derechos reservados.',
@@ -918,12 +960,16 @@ Today my name shares a cover, spine, and ISBN with voices that also chose to wri
             link_herencias: 'View at Ita Editorial',
             link_cuando_nadie: 'View at Ita Editorial',
 
-            cronicas_label: 'Short story',
+            cronicas_label: 'Short story I',
             cronicas_title: 'CHRONICLES OF US',
             cronicas_dedication: `"To all those who suffered in the world,
 to those warriors with the eyes of a poet."`,
-            cronicas_info: `<strong>Crónicas de nosotras</strong> (Chronicles of Us) is a story that reclaims the voices that official history has sought to silence. A weaving of memory, body, and resistance where the intimate becomes collective, and where every word is a way of enduring.
-<span class="pdf-lang-warning">The text is only available in Spanish.</span>`,
+            cronicas_info: `<span class="pdf-lang-warning">The text is only available in Spanish.</span>`,
+
+            esposa_label: 'Short story II',
+            esposa_title: 'THE WIFE AND THE SCARS',
+            esposa_dedication: ``,
+            esposa_info: `<span class="pdf-lang-warning">The text is only available in Spanish.</span>`,
 
             btn_read: 'Read the story',
             footer: '© 2026 Julien Villamizar Arriaga. All rights reserved.',
@@ -946,12 +992,16 @@ Aujourd'hui, mon nom partage une couverture, un dos et un ISBN avec des voix qui
             link_herencias: 'Voir chez Ita Editorial',
             link_cuando_nadie: 'Voir chez Ita Editorial',
 
-            cronicas_label: 'Nouvelle',
+            cronicas_label: 'Nouvelle I',
             cronicas_title: 'CHRONIQUES DE NOUS',
             cronicas_dedication: `« À toutes celles qui ont souffert dans le monde,
 à ces guerrières aux yeux de poète. »`,
-            cronicas_info: `<strong>Crónicas de nosotras</strong> (Chroniques de nous) est un récit qui réhabilite les voix que l'histoire officielle a voulu faire taire. Un tissage de mémoire, de corps et de résistance où l'intime devient collectif, et où chaque mot est une manière de perdurer.
-<span class="pdf-lang-warning">Le texte n'est disponible qu'en espagnol.</span>`,
+            cronicas_info: `<span class="pdf-lang-warning">Le texte n'est disponible qu'en espagnol.</span>`,
+
+            esposa_label: 'Nouvelle II',
+            esposa_title: 'LA ÉPOUSE ET LES CICATRICES',
+            esposa_dedication: ``,
+            esposa_info: `<span class="pdf-lang-warning">Le texte n'est disponible qu'en espagnol.</span>`,
 
             btn_read: "Lire l'histoire",
             footer: '© 2026 Julien Villamizar Arriaga. Tous droits réservés.',
